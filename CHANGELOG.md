@@ -2,6 +2,10 @@
 
 Entries begin at 1.1.2. Earlier history is in `git log`.
 
+## 1.4.3 — 2026-11-28
+
+- Updated minor dependencies and allowed esbuild and fsevents install scripts.
+
 ## 1.4.2 — 2026-11-06
 
 - Updated minor dependencies.
