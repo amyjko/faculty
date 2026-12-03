@@ -124,8 +124,9 @@
     > in Autumn.
 </p>
 <p>
-    <strong>Current UW undergrad or masters student?</strong>
-    Read about <Link to="https://ischool.uw.edu/programs/informatics/research"
+    <strong>Current undergrad or masters student?</strong>
+    If you are at UW, read about <Link
+        to="https://ischool.uw.edu/programs/informatics/research"
         >engaging in undergrad research</Link
     >. If that sounds interesting, read about <Link to={'/(app)/wordplay'}
         >Wordplay</Link
@@ -133,7 +134,8 @@
     summer research assistants in Winter through the <Link
         to="https://dub.washington.edu/gettinginvolved.html#tab_prospective"
         >DUB REU program</Link
-    >.
+    >, if there is funding available. Go to that page in Winter to see if there
+    is a call for applications.
 </p>
 <p>
     <strong>High school student?</strong>
