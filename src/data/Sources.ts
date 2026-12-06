@@ -40,10 +40,6 @@ export const Sources: Record<string, Source> = {
         name: 'ACM Conference on Innovation and Technology in Computer Science Education',
         short: 'ITiCSE',
     },
-    sigcsex: {
-        name: 'ACM Technical Symposium on Computer Science Education (SIGCSE), Experience Report Track',
-        short: 'SIGCSE',
-    },
     respect: {
         name: 'IEEE Conference on Research in Equity and Sustained Participation in Engineering, Computing, and Technology (RESPECT)',
         short: 'RESPECT',
@@ -57,7 +53,7 @@ export const Sources: Record<string, Source> = {
         short: 'SEIP',
     },
     seet: {
-        name: 'International Conference on Software Engineering (ICSE), Software Engineering Education and Training Track',
+        name: 'ACM/IEEE International Conference on Software Engineering (ICSE), Software Engineering Education and Training Track',
         short: 'SEET',
     },
     ese: {
@@ -95,5 +91,25 @@ export const Sources: Record<string, Source> = {
     aies: {
         name: 'AAAI/ACM Conference on Artificial Intelligence, Ethics, and Society',
         short: 'AIES',
+    },
+    inroads: {
+        name: 'ACM Inroads',
+        short: 'Inroads',
+    },
+    chase: {
+        name: 'International Workshop on Cooperative and Human Aspects of Software Engineering (CHASE)',
+        short: 'CHASE',
+    },
+    plateau: {
+        name: 'Workshop on Evaluation and Usability of Programming Languages and Tools (PLATEAU)',
+        short: 'PLATEAU',
+    },
+    las: {
+        name: 'ACM Learning at Scale (L@S)',
+        short: 'L@S',
+    },
+    jvlc: {
+        name: 'Journal of Visual Languages and Computing (JVLC)',
+        short: 'JVLC',
     },
 };

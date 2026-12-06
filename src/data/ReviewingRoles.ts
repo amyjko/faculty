@@ -182,7 +182,7 @@ export const ReviewingRoles: Reviewing[] = [
         level: 'reviewer',
     },
     {
-        venue: 'Proceedings of the ACM on Human-Computer Interaction',
+        venue: '@hcipacm',
         years: [2017, 2018],
         level: 'reviewer',
     },

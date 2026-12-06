@@ -12,7 +12,7 @@ export type Editing = {
 export const EditingRoles: Editing[] = [
     {
         title: 'Editor in Chief',
-        venue: 'ACM Transactions on Computing Education',
+        venue: '@toce',
         type: 'journal',
         commitment: {
             start: '2021-12-01',
@@ -27,7 +27,7 @@ export const EditingRoles: Editing[] = [
     },
     {
         title: 'Associate Editor',
-        venue: 'ACM Transactions on Computing Education',
+        venue: '@toce',
         type: 'journal',
         commitment: {
             start: '2015-01-01',
@@ -38,7 +38,7 @@ export const EditingRoles: Editing[] = [
     },
     {
         title: 'Associate Editor',
-        venue: 'IEEE Transactions on Software Engineering',
+        venue: '@tse',
         type: 'journal',
         commitment: {
             start: '2016-09-15',
