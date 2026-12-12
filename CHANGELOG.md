@@ -2,6 +2,10 @@
 
 Entries begin at 1.1.2. Earlier history is in `git log`.
 
+## 1.4.5 — 2026-12-12
+
+- Updated minor dependencies.
+
 ## 1.4.4 — 2026-12-05
 
 - Added the missing ACM Inroads source, standardized recurring publication and editorial venues, and fixed the Cambridge Handbook editor name.
