@@ -18,6 +18,20 @@ export type Talk = {
 
 const Talks: Talk[] = [
     {
+        date: '2026-12-11',
+        image: 'umich2026.jpg',
+        alt: 'a zany face emoji above the title "Nothing Without Us: A Messy Path to Youth-Governed Programmable Media"',
+        slides: 'UMich2026NothingWithoutUs.pdf',
+        title: 'Nothing Without Us: A Messy Path to Youth-Governed Programmable Media',
+        venue: 'University of Michigan, CSE Seminar',
+        url: 'https://cse.engin.umich.edu/event/nothing-without-us-a-messy-path-to-youth-governed-programmable-media',
+        recording: null,
+        practice: null,
+        description:
+            'I reflect on five years of trying, and often failing, to share power with middle schoolers and their teachers in designing educational programming languages, sharing the decisions we made together, the innovations and discoveries that emerged, and models for youth governance of computing.',
+        keynote: false,
+    },
+    {
         date: '2026-09-18',
         image: 'wesleyan2026.jpg',
         alt: 'a thinking emoji and the phrase "histories of knowing"',

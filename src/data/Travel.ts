@@ -35,6 +35,18 @@ const Travel: TravelInfo[] = [
         },
     },
     {
+        url: 'https://cse.engin.umich.edu/event/nothing-without-us-a-messy-path-to-youth-governed-programmable-media',
+        title: 'University of Michigan',
+        details: 'Networking and distinguished lecture',
+        category: 'research',
+        commitment: {
+            start: '2026-12-10',
+            end: '2026-12-12',
+            hours: 24,
+            priority: 1,
+        },
+    },
+    {
         url: 'https://www.mtholyoke.edu/directory/departments-offices-centers/computer-science',
         title: 'Mount Holyoke Program Evaluation',
         details: 'Program evaluation committee',
