@@ -12,6 +12,14 @@ export type Job = {
 
 export const Jobs: Job[] = [
     {
+        title: 'Associate Dean for Academics',
+        organization: 'University of Washington, Seattle',
+        department: 'The Information School',
+        startdate: 2024,
+        enddate: null,
+        academic: true,
+    },
+    {
         title: 'Professor',
         organization: 'University of Washington, Seattle',
         department:
