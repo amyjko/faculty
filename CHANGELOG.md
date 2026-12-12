@@ -5,6 +5,7 @@ Entries begin at 1.1.2. Earlier history is in `git log`.
 ## 1.4.5 — 2026-12-12
 
 - Updated minor dependencies.
+- Added the University of Michigan CSE Seminar talk with slides and travel, and fixed the SIGCSE 2027 title and Mount Holyoke end date.
 
 ## 1.4.4 — 2026-12-05
 
