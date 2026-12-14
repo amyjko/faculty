@@ -28,6 +28,23 @@ export type Class = {
 
 const Classes: Class[] = [
     {
+        id: 'insc565',
+        alt: 'A photograph of a group of students working on laptops',
+        link: 'https://canvas.uw.edu/courses/1934031',
+        links: [],
+        number: 'INSC 565',
+        level: 'graduate',
+        title: 'Teaching Information Science',
+        hours: 2,
+        description:
+            'This doctoral course teaches foundations of teaching and learning, particularly from an educational justice lens, and in the domain of information-related disciplines.',
+        offerings: [{ size: 16, term: 1, year: 2026, score: null }],
+        annotation: {
+            year: 2026,
+            text: "It's the first time I taught this and it was incredibly fun; we invited Ph.D. students, new faculty, and new guest faculty.",
+        },
+    },
+    {
         id: 'info494',
         alt: 'A photograph of a group of students working on laptops',
         link: 'https://canvas.uw.edu/courses/1863114',
