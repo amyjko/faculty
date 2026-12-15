@@ -1,10 +1,14 @@
-name: Deploy to UW Faculty web server
+# Checks that the site builds. This does not deploy: as of 2026-12-13, UW only allows SSH
+# to ovid from campus or Husky OnNet, with MFA. To publish, run `npm run ship` locally.
+name: Build
 'on':
     push:
         branches:
             - main
+permissions:
+    contents: read
 jobs:
-    build_and_deploy:
+    build:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v7
@@ -14,24 +18,8 @@ jobs:
               with:
                   node-version: 24.x
 
-            - name: Build and deploy
-              env:
-                  SSH_AUTH_SOCK: /tmp/ssh_agent.sock
-              run: |
-                  # Make an SSH folder
-                  mkdir -p /home/runner/.ssh
-                  # Add UW faculty server to the known hosts
-                  ssh-keyscan ovid.u.washington.edu >> /home/runner/.ssh/known_hosts
-                  # Copy the private SSH key secret to a key file
-                  echo "${{ secrets.UW_SSH_KEY }}" > /home/runner/.ssh/github_actions
-                  # Update permissions on the secret
-                  chmod 600 /home/runner/.ssh/github_actions
-                  # Add the key
-                  ssh-agent -a $SSH_AUTH_SOCK > /dev/null
-                  ssh-add /home/runner/.ssh/github_actions
-                  # Install the faculty website package
-                  npm ci
-                  # Build it
-                  npm run build
-                  # Ship it
-                  npm run sync
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Build
+              run: npm run build

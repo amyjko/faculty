@@ -2,9 +2,9 @@
  * One-command release: verify the build, bump the version, record the change in
  * CHANGELOG.md, then commit, tag, and push.
  *
- * Pushing to main is what triggers the deploy (see .github/workflows/release.yml),
- * so this exists to make the version and changelog a byproduct of shipping rather
- * than a separate chore that's easy to forget.
+ * Pushing to main only checks the build (see .github/workflows/build.yml); run
+ * `npm run ship` afterwards to publish. This exists to make the version and changelog a
+ * byproduct of releasing rather than a separate chore that's easy to forget.
  *
  *     npx tsx scripts/release.ts patch "Fixed layout"
  *
@@ -151,4 +151,6 @@ run(
 );
 
 console.log(`\n✓ Released ${tag}: ${message}`);
-console.log('  Deploying via https://github.com/amyjko/faculty/actions\n');
+console.log(
+    '  Not published yet. On campus or Husky OnNet, run: npm run ship\n',
+);
