@@ -111,8 +111,8 @@
     <strong>Prospective UW Ph.D. student?</strong>
     Read my <Link to="/(app)/cer">CER FAQ</Link> and <Link
         to="/(app)/publications">recent publications</Link
-    > to ensure we share interests. I'm recruiting students unless there is an alert
-    on the top of my page. Don't ask me to evaluate your CV (I don't have capacity
+    > to ensure we share interests. I'm not recruiting students unless there is an
+    alert on the top of my page. Don't ask me to evaluate your CV (I don't have capacity
     to evaluate your application twice). Don't ask me for a meeting (I can't meet
     with every prospective outside of our review process,
     <em>and</em>
