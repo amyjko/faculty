@@ -51,6 +51,21 @@ export type Paper = {
 
 export const Publications: Paper[] = [
     {
+        id: 'youthvisions',
+        kind: 'refereed conference paper',
+        authors: ['@janet', '@khayri', '@pluto', '@ajko'],
+        year: 2027,
+        title: 'Youth Visions of Equitable Culture and Language Representation in Computing',
+        source: '@chi',
+        pages: null,
+        publisher: 'ACM',
+        doi: null,
+        local: null,
+        contribution:
+            'Finds that marginalized youth felt excluded from and exploited by software, particularly video games, and envisioned software that is safe, customizable, and representative of many cultures and languages.',
+        discoveries: ['JusticeHard', 'CulturesShapesLearning'],
+    },
+    {
         id: 'lovelearning',
         kind: 'refereed magazine article',
         authors: ['@ajko'],
