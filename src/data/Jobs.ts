@@ -23,7 +23,7 @@ export const Jobs: Job[] = [
         title: 'Professor',
         organization: 'University of Washington, Seattle',
         department:
-            'The Information School + Paul G. Allen School of Computer Science & Engineering (courtesy)',
+            'The Information School + Paul G. Allen School of Computer Science & Engineering (courtesy) + College of Education (courtesy)',
         startdate: 2020,
         enddate: null,
         academic: true,
