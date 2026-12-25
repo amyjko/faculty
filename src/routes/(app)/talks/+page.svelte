@@ -37,7 +37,7 @@
 <h1> These are my upcoming and past keynotes and invited talks. </h1>
 
 {#each talks as talk, index}
-    {@const date = parseDate(talk.date)}
+    {const date = $derived(parseDate(talk.date))}
     {#if index === 0 || date.getFullYear() !== parseDate(talks[index - 1].date).getFullYear()}
         <Linkable id={`${date.getFullYear()}`}>
             {date.getFullYear()}</Linkable

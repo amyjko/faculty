@@ -142,7 +142,7 @@
     {#each ordered as offering, index}
         {#if typeof offering.score === 'number'}
             <circle
-                class:low={offering.score < THRESHOLD}
+                class={{ low: offering.score < THRESHOLD }}
                 cx={x(index)}
                 cy={y(offering.score)}
                 r={DOT}
@@ -167,7 +167,7 @@
 
     <!-- Year labels hang below the axis, one per year however many times it was taught. -->
     {#each groups as group}
-        {@const center = (x(group.first) + x(group.last)) / 2}
+        {const center = $derived((x(group.first) + x(group.last)) / 2)}
         <text
             class="year"
             transform="rotate(-90 {center} {y(0) + GAP})"

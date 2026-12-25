@@ -83,7 +83,7 @@
     {#if index === 0 || impact.start !== impacts[index - 1].start}
         <Linkable id={`${impact.start}`}>{impact.start}</Linkable>
     {/if}
-    {@const years = span(impact)}
+    {const years = $derived(span(impact))}
     <p id={ids[index]}>
         <Tag label={impact.kind} selected={filter.kind === impact.kind} />
         {#if years}<small>{years}</small>{/if}

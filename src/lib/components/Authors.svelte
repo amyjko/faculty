@@ -16,9 +16,10 @@
 </script>
 
 {#each paper.authors as author, index}
-    {@const person = $profile.getPerson(author)}
-    {@const student =
-        students && $profile.isStudentAuthor(author, paper.year)}
+    {const person = $derived($profile.getPerson(author))}
+    {const student = $derived(
+        students && $profile.isStudentAuthor(author, paper.year),
+    )}
     {#if person === undefined}{author}{:else if link}<Link
             to={person.id === 'ajko' ? '/(app)/bio' : '/(app)/lab'}
             id={person.id === 'ajko' ? undefined : person.id}

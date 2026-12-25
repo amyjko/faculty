@@ -51,7 +51,7 @@
 <Facets facets={$profile.getPostTags()} update={setFilter} />
 
 {#each posts as post, index}
-    {@const date = $profile.getPostMonthYear(post)}
+    {const date = $derived($profile.getPostMonthYear(post))}
     {#if index === 0 || date.year !== $profile.getPostMonthYear(posts[index - 1]).year}
         <Linkable id={`${date.year}`}>{date.year}</Linkable>
     {/if}

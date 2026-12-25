@@ -36,7 +36,7 @@
         </tr>
     {/snippet}
     {#each courses as course}
-        {@const [start, end] = span(course)}
+        {const [start, end] = $derived(span(course))}
         <tr id={anchor(course.id)}>
             <td class="years"><Years {start} {end} /></td>
             <td class="number">

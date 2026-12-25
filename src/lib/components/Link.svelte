@@ -50,8 +50,11 @@
     <span class="at">{@render children?.()}</span>
 {:else if isExternal(to)}
     <!-- The annotation is a pseudo-element so that it stays out of text selections. -->
-    <a href={to} target="_blank" rel="noreferrer" class:annotated={annotate}
-        >{@render children?.()}</a
+    <a
+        href={to}
+        target="_blank"
+        rel="noreferrer"
+        class={{ annotated: annotate }}>{@render children?.()}</a
     >
 {:else}
     <a

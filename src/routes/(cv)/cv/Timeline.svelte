@@ -42,7 +42,7 @@
     <div class="axis" aria-hidden="true">
         <div class="track">
             {#each ticks({ from, to }) as year}
-                {@const left = position({ from, to }, year)}
+                {const left = $derived(position({ from, to }, year))}
                 <!-- Every label sits right of its tick. One too close to the
                      end to fit is dropped rather than flipped left, where it
                      would collide with the label before it; its tick remains. -->

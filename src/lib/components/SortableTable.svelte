@@ -99,13 +99,16 @@
     <thead>
         <tr>
             {#each columns as column, index (column.label)}
-                {@const direction =
-                    sort?.column === index ? sort.direction : undefined}
+                {const direction = $derived(
+                    sort?.column === index ? sort.direction : undefined,
+                )}
                 <th scope="col" aria-sort={direction ?? 'none'}>
                     <button type="button" onclick={() => toggle(index)}
                         >{column.label}<span
-                            class="indicator"
-                            class:unsorted={direction === undefined}
+                            class={[
+                                'indicator',
+                                { unsorted: direction === undefined },
+                            ]}
                             aria-hidden="true"
                             >{direction === 'ascending'
                                 ? '▲'
