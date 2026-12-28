@@ -345,7 +345,7 @@ export const Publications: Paper[] = [
         pages: null,
         publisher: 'ACM',
         doi: 'https://dl.acm.org/doi/10.1145/3776542',
-        local: null,
+        local: 'Everson2025Rigor.pdf',
         contribution:
             'Demonstrates the feasibility of combining LLM and psychometric analyses to model programming behavior.',
         annotation: { year: 2025, text: 'Jayne led this with my guidance.' },
@@ -385,7 +385,7 @@ export const Publications: Paper[] = [
         pages: '394-406',
         publisher: 'ACM',
         doi: 'https://doi.org/10.1145/3702652.3744203',
-        local: null,
+        local: 'Everson2025DreamingJoy.pdf',
         contribution:
             'Shows that students believe CS pedagogy should: have distributed responsibility and accountability, value the whole individual, foreground autonomy, community, and collaboration, as well as extend outside the classroom.',
         annotation: {
@@ -664,7 +664,7 @@ export const Publications: Paper[] = [
         pages: null,
         publisher: 'ACM',
         doi: 'https://doi.org/10.1145/3639059',
-        local: null,
+        local: 'Cohen2024HelpSeeking.pdf',
         contribution:
             'Communication style, type of question being asked, cheating policy, competition, and feelings intimidation shape who students ask for help and whether they do at all.',
         discoveries: ['CulturesShapesLearning'],
