@@ -225,3 +225,51 @@ hr {
 	background-color: var(--highlight-color);
 	color: var(--highlight-text-color);
 }
+
+/* Words and images that have fallen into the pile. See src/lib/models/pile.ts. Only on
+   screen, so that a piled page still prints as usual. */
+.pile {
+	display: none;
+}
+
+@media screen {
+	::highlight(fallen) {
+		color: transparent;
+		background-color: transparent;
+	}
+
+	:root.piled body * {
+		text-decoration-color: transparent !important;
+	}
+
+	/* Link icons are generated content, so they can't fall. */
+	:root.piled body a::after {
+		visibility: hidden;
+	}
+
+	:root.piled body li::marker {
+		color: transparent;
+	}
+
+	.pile {
+		display: block;
+		position: fixed;
+		inset: 0;
+		overflow: hidden;
+		pointer-events: none;
+		z-index: 1000;
+	}
+
+	.pile > div {
+		position: absolute;
+		inset: 0;
+		will-change: transform;
+	}
+
+	.pile > div > * {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		white-space: pre;
+	}
+}

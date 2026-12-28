@@ -10,7 +10,8 @@
 <script lang="ts">
     import { page } from '$app/state';
     import { resolve } from '$app/paths';
-    import { goto } from '$app/navigation';
+    import { flushSync, onMount } from 'svelte';
+    import { beforeNavigate, goto } from '$app/navigation';
     import Emoji from './Emoji.svelte';
     import Link from './Link.svelte';
     import Social from './Social.svelte';
@@ -19,14 +20,23 @@
     import SpeechBubble from './SpeechBubble.svelte';
     import { profile } from '#lib/models/stores.ts';
     import loadSearch from '#lib/models/searchIndex.ts';
+    import pile, {
+        canPile,
+        finishRestoring,
+        KEPT,
+        textsIn,
+        WORDS,
+    } from '#lib/models/pile.ts';
     import SearchField from './SearchField.svelte';
 
     interface Props {
         headers?: [string, string][];
         activeid: string | undefined;
+        /** Called when censored text has been put back. */
+        onuncensor?: () => void;
     }
 
-    let { headers = [], activeid }: Props = $props();
+    let { headers = [], activeid, onuncensor }: Props = $props();
 
     const words = [
         'anti-racism',
@@ -43,7 +53,8 @@
         'intersectionality',
         'prejudice',
         'privilege',
-        'racial identity',
+        // A no-break space, so that it counts as one word.
+        'racial\u00a0identity',
         'sexuality',
         'pronouns',
         'queer',
@@ -132,36 +143,97 @@
         navigate(query.trim());
     }
 
-    function textNodesUnder(el: Node) {
-        const children: Node[] = []; // Type: Node[]
-        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-        while (walker.nextNode()) {
-            children.push(walker.currentNode);
-        }
-        return children;
+    /** Whether the page's words and images are in a pile at the bottom of the window. */
+    let piled = $state(false);
+
+    /** Only known in the browser, so the button isn't prerendered. */
+    let pileable = $state(false);
+    onMount(() => {
+        pileable = canPile();
+    });
+
+    /** Whether to fly back when restoring, rather than restoring at once. */
+    let flyBack = false;
+
+    /** Something to do once restored. */
+    let afterward: (() => void) | undefined = undefined;
+
+    $effect(() => {
+        if (!piled) return;
+        const restore = pile();
+        return () => {
+            restore(flyBack, afterward);
+            flyBack = false;
+            afterward = undefined;
+        };
+    });
+
+    function rebuild() {
+        if (!piled) return;
+        flyBack = true;
+        piled = false;
     }
-    function replace() {
-        const texts = textNodesUnder(document.body);
-        for (const text of texts) {
-            if (
-                text.nodeType === 3 &&
-                text.textContent !== null &&
-                text.textContent.trim().length > 0
-            ) {
-                const spaceBefore = text.textContent.match(/^\s*/)?.[0] || '';
-                const spaceAfter = text.textContent.match(/\s*$/)?.[0] || '';
-                text.textContent =
-                    spaceBefore +
-                    text.textContent
-                        .split(' ')
-                        .map(
-                            () =>
-                                words[Math.round(Math.random() * words.length)],
-                        )
-                        .join(' ') +
-                    spaceAfter;
-            }
+
+    // Another page's words haven't fallen.
+    beforeNavigate(({ from, to }) => {
+        if (from?.url.pathname === to?.url.pathname) return;
+        piled = false;
+        finishRestoring();
+    });
+
+    /** What censored text said before, and what it was last replaced with. */
+    const uncensored = new Map<Text, { original: string; censored: string }>();
+
+    /** Puts back all censored text. */
+    function uncensor() {
+        if (uncensored.size === 0) return;
+        for (const [text, { original, censored }] of uncensored)
+            // Leave alone any text that the page has since updated.
+            if (text.data === censored) text.data = original;
+        uncensored.clear();
+        onuncensor?.();
+    }
+
+    /** Undoes everything, whether censored, collapsed, or both. */
+    function undo() {
+        if (piled) {
+            // Fly back first, since what's flying is the censored words.
+            afterward = uncensor;
+            rebuild();
+        } else {
+            finishRestoring();
+            uncensor();
         }
+    }
+
+    function censor() {
+        // Put any fallen words back first, so that the new ones fall instead.
+        const wasPiled = piled;
+        piled = false;
+        flushSync();
+        finishRestoring();
+        // Forget text that's no longer on the page.
+        for (const text of uncensored.keys())
+            if (!text.isConnected) uncensored.delete(text);
+        for (const text of textsIn(document.body, KEPT)) {
+            // Each word is replaced in place, leaving the space around it, so
+            // that censoring again never adds words.
+            const censored = text.data.replace(
+                WORDS,
+                () => words[Math.floor(Math.random() * words.length)],
+            );
+            if (censored === text.data) continue;
+            const before = uncensored.get(text);
+            uncensored.set(text, {
+                original:
+                    before?.censored === text.data
+                        ? before.original
+                        : text.data,
+                censored,
+            });
+            text.data = censored;
+        }
+        piled = wasPiled;
     }
 </script>
 
@@ -257,7 +329,22 @@
     </div></section
 >
 
-<br /><button onclick={replace}>censor</button>
+<svelte:window
+    onkeydown={(event) => {
+        if (event.key === 'Escape') undo();
+    }}
+/>
+
+<br /><button onclick={censor}>censor</button>
+{#if pileable}
+    <!-- Kept out of the pile, and above it, so there's always a way back. -->
+    <button
+        class="collapse"
+        data-keep
+        onclick={() => (piled ? rebuild() : (piled = true))}
+        >{piled ? 'rebuild' : 'collapse'}</button
+    >
+{/if}
 
 <hr />
 <nav>
@@ -316,6 +403,11 @@
 <hr class="small-hr" />
 
 <style>
+    .collapse {
+        position: relative;
+        z-index: 1001;
+    }
+
     .mobile-bubble {
         display: none;
     }

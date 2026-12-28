@@ -16,9 +16,11 @@
     let headers: [string, string][] = $state([]);
     let closestID: string | undefined = $state(undefined);
     let scrollY: number = $state(0);
+    /** Changes when the headers' text does, so that the outline follows. */
+    let revision: number = $state(0);
 
     $effect(() => {
-        if (scrollY >= 0) {
+        if (scrollY >= 0 && revision >= 0) {
             if (
                 browser &&
                 typeof document !== undefined &&
@@ -43,7 +45,13 @@
 
 <div class="page">
     <div class="columns">
-        <div class="header"><Header {headers} activeid={closestID} /></div>
+        <div class="header"
+            ><Header
+                {headers}
+                activeid={closestID}
+                onuncensor={() => revision++}
+            /></div
+        >
         <div class="content">
             {#if $profile.json.announcement}
                 <div class="desktop-bubble">
