@@ -42,6 +42,14 @@ export type Post = {
 
 export const Posts: Post[] = [
     {
+        url: 'https://amyjko.medium.com/reflecting-on-a-year-of-gratitude-5eda6b93a800',
+        title: 'Reflecting on a year of gratitude',
+        date: '2026.12',
+        tags: ['personal', 'academia', 'gender', 'automation'],
+        img: 'gratitude',
+        alt: 'Layered red, black, and gray line drawings of a long-haired silhouette, repeating and fading like echoes, inside a wavy pink crayon outline whose ripples trail off to the right.',
+    },
+    {
         url: 'https://amyjko.medium.com/a-contrarian-take-on-american-ills-1e64c598de3c',
         title: 'A contrarian take on American ills',
         date: '2026.11',
