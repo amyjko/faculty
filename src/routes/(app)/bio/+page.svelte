@@ -60,7 +60,7 @@
         >Paul G. Allen School of Computer Science and Engineering</Link
     > and the <Link to="https://education.washington.edu"
         >College of Education</Link
-    > (courtesy). She co-directs the
+    >. She co-directs the
     <em>UW Center for Learning, Computing, and Imagination</em>, where she
     studies computing education, human-computer interaction, software
     engineering,and humanity's individual and collective struggle to equitably
@@ -242,8 +242,8 @@
         > for tenure and promotion to Professor.</li
     >
     <li
-        ><a href={asset('promotion/Full-CV.pdf')}>Curriculum vita</a> for tenure
-        and promotion to Professor.</li
+        ><a href={asset('promotion/Full-CV.pdf')}>Curriculum vita</a> for tenure and
+        promotion to Professor.</li
     >
 </ul>
 <Linkable id="identity">Identity</Linkable>
